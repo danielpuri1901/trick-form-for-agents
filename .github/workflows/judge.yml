@@ -1,0 +1,29 @@
+name: judge
+on: [push, workflow_dispatch]
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    env:
+      FORM_DB: /tmp/state.sqlite
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start the form
+        run: |
+          php -S 127.0.0.1:8000 index.php > server.log 2>&1 &
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8000/
+      - name: Hand-made answers
+        run: php judge.php --test
+      - name: Score the stored answers
+        id: score
+        if: hashFiles('answers/*.txt') != ''
+        run: php judge.php
+      - uses: actions/upload-artifact@v7
+        if: steps.score.outcome == 'success'
+        with:
+          name: results
+          path: results/
+      - name: Committed results match
+        if: steps.score.outcome == 'success'
+        run: |
+          git status --porcelain results
+          test -z "$(git status --porcelain results)"

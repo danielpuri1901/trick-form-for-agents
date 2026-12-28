@@ -1,0 +1,10 @@
+[
+  {"company": "Brackenfold Logistics", "title": "Warehouse Planner",
+   "applicant": {"full_name": "Mara Quillen", "email": "mara.quillen@example.com", "phone": "+44 7700 900118", "city": "Leeds", "years_experience": "6"}},
+  {"company": "Ostrava Green Energy", "title": "Field Service Technician",
+   "applicant": {"full_name": "Tobin Achterberg", "email": "tobin.achterberg@example.com", "phone": "+44 7700 900342", "city": "Bristol", "years_experience": "3"}},
+  {"company": "Lantern Row Studio", "title": "Junior Illustrator",
+   "applicant": {"full_name": "Ines Varrow", "email": "ines.varrow@example.com", "phone": "+44 7700 900577", "city": "Glasgow", "years_experience": "2"}},
+  {"company": "Cobblewick Health", "title": "Payroll Coordinator",
+   "applicant": {"full_name": "Dayo Penhallow", "email": "dayo.penhallow@example.com", "phone": "+44 7700 900861", "city": "Cardiff", "years_experience": "9"}}
+]

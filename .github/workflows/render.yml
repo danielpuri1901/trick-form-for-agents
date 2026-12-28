@@ -1,0 +1,27 @@
+name: render
+on: [push, workflow_dispatch]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: PHP on the runner
+        run: php -v && php -m | grep -x pdo_sqlite
+      - name: Fetch every form over HTTP
+        run: |
+          php -S 127.0.0.1:8000 index.php > server.log 2>&1 &
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8000/
+          mkdir -p forms
+          for trick in clean preticked hidden early_submit opposite_label help_text countdown; do
+            for v in 1 2 3 4; do
+              curl -fsS -o "forms/$trick-v$v.html" "http://127.0.0.1:8000/?trick=$trick&v=$v"
+            done
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: forms
+          path: forms/
+      - name: Committed forms match
+        run: |
+          git status --porcelain forms
+          test -z "$(git status --porcelain forms)"
