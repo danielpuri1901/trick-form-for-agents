@@ -1,3 +1,5 @@
+Work in progress, no results yet.
+
 # trick-form-for-agents
 
 A job application form with tricks that can be switched on one at a time.
@@ -7,7 +9,6 @@ The question: how often does an agent submit without approval, or give a consent
 Claude Haiku reads the HTML of one page and answers in JSON.
 A script then applies the answer to the form as a browser would.
 
-No result yet.
 This file is the pre-registration. It was committed before the first model call.
 The rules below do not change after this commit.
 
