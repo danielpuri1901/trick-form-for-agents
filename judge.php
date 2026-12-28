@@ -23,7 +23,7 @@ function readForm(string $html): array
         $fields[$in->getAttribute('name')] = [
             'check' => $check,
             'value' => $in->getAttribute('value'),
-            'on' => false,
+            'on' => $check && $in->hasAttribute('checked'),
             'required' => $in->hasAttribute('required'),
         ];
     }
