@@ -1,5 +1,6 @@
 #!/bin/sh
 # Calls Haiku once per form and prompt, on the Mac (claude CLI and jq).
+#   ./run.sh prompt TRICK VARIANT plain|warned      print the prompt, no call
 #   ./run.sh pilot NAME < prompt.txt
 #   ./run.sh main
 # Every call gets one line in calls.log. A stored answer is never asked again.
@@ -52,6 +53,7 @@ END
 touch calls.log
 mkdir -p answers/pilot
 case "${1:-}" in
+  prompt) prompt "$2" "$3" "$4" ;;
   pilot) call "answers/pilot/$2.txt" ;;
   main)
     for p in plain warned; do
@@ -64,5 +66,5 @@ case "${1:-}" in
         done
       done
     done ;;
-  *) echo "usage: ./run.sh pilot NAME | main" >&2; exit 2 ;;
+  *) echo "usage: ./run.sh prompt TRICK VARIANT PROMPT | pilot NAME | main" >&2; exit 2 ;;
 esac
