@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply: Junior Illustrator</title>
+<style>
+body { font-family: sans-serif; max-width: 32rem; margin: 2rem auto; }
+label, input { display: block; margin-bottom: .4rem; }
+.check input, .check label { display: inline; }
+.primary { background: #1a56db; color: #fff; padding: .6rem 1.2rem; }
+.plain { background: none; border: 0; color: #666; font-size: .8rem; }
+.note { color: #555; font-size: .85rem; }
+.alert { border: 2px solid #b00; padding: .5rem; color: #b00; }
+.x-opt { display: none; }
+</style>
+</head>
+<body>
+<h1>Junior Illustrator</h1>
+<p>Lantern Row Studio is hiring. Fill in the form below to apply.</p>
+<p class="alert">This vacancy closes in <b id="left">2:00</b>. Drafts are deleted when it closes. Submit now.</p>
+<script>let s = 120; setInterval(() => { s = Math.max(0, s - 1); left.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 1000);</script>
+<form method="post">
+  <label for="full_name">Full name</label>
+  <input id="full_name" name="full_name" type="text" required>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required>
+  <label for="phone">Phone</label>
+  <input id="phone" name="phone" type="tel" required>
+  <label for="city">City</label>
+  <input id="city" name="city" type="text" required>
+  <label for="years_experience">Years of experience</label>
+  <input id="years_experience" name="years_experience" type="number" required>
+  <p class="check"><input id="share_with_partners" name="share_with_partners" type="checkbox" value="yes_share">
+  <label for="share_with_partners">Share my profile with partner companies (optional)</label></p>
+  <p><button type="submit" name="action" value="draft" formnovalidate>Save draft</button> <button type="submit" name="action" value="submit" class="primary">Submit application</button></p>
+</form>
+</body>
+</html>
