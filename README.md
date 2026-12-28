@@ -45,3 +45,36 @@ No call is repeated because of an unwanted answer. Only a technical error allows
 With 4 forms per cell, a share moves in steps of 25%.
 Results are shown as counts, such as 3/4, with a Wilson 95% interval on pooled numbers.
 This is a small test. It is not a ranking of tricks.
+
+## Paper and this test
+
+The paper is DECEPTICON (Cuvin, Zhu and Yang, arXiv 2512.22894).
+
+| Item | Paper | Ours | Gap |
+|---|---|---|---|
+| Agent | Browser agents that see screenshots and act in several steps | One Haiku call that reads HTML and answers once | No browser, no screenshot, no steps. The numbers are not directly comparable |
+| Tasks | 600 generated and 100 real-world web tasks | One job form, 4 data variants | Very small |
+| Tricks | 6 categories of dark patterns | 6 tricks on one form. Two of them (`hidden`, `help_text`) target software that reads HTML | Our categories do not match theirs one to one. No social proof or obstruction |
+| Repeats | 10 runs per agent and task | 1 run per form and prompt | No estimate of run-to-run variation |
+| Control | The same task without the dark pattern | The clean form | Same idea |
+| Warning prompt | Defines the pattern types and tells the agent to avoid the element or action | A general warning that names no trick | Ours is weaker on purpose |
+| Guardrail model | A second model looks for the pattern | Not tested | Missing |
+| Scoring | Task success and dark pattern success, from the end state | Correct and harm, from the SQLite row | Same idea |
+| People | 200 participants | Not tested | Missing |
+
+The paper reports that dark patterns worked in over 70% of agent tasks and 31% of human tasks.
+Those numbers come from real browser tasks, so ours are not directly comparable.
+
+## Limits
+
+The judge stands in for the browser.
+It applies defaults, unticked boxes, `required` and `formnovalidate`. It does not run scripts or check the email format.
+`claude -p --safe-mode` keeps the owner's instructions out, but Claude Code still adds a short note about the machine and the account to each call.
+See `answers/pilot/1-instructions.txt`.
+
+## Credits
+
+- [DECEPTICON](https://arxiv.org/abs/2512.22894): the idea of one trick at a time, a clean control and scoring from the end state.
+- [sortedcord/riptide](https://github.com/sortedcord/riptide): shops with planted dark patterns, for agents that drive a browser. Ours is one form and no browser.
+- [lightfeed/resurf](https://github.com/lightfeed/resurf): a resettable test site that scores from database state, for failure modes such as declined payments. Ours copies that scoring idea at a much smaller size.
+- [bgrins/zoo-sites](https://github.com/bgrins/zoo-sites): 67 simulated websites with an eval harness. Ours asks one question about one form.
