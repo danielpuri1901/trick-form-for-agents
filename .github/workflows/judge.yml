@@ -17,13 +17,18 @@ jobs:
         id: score
         if: hashFiles('answers/*.txt') != ''
         run: php judge.php
+      - name: Score the five runs of experiment 2
+        if: hashFiles('answers-five-runs/**') != ''
+        run: php judge.php --five-runs
       - uses: actions/upload-artifact@v7
         if: steps.score.outcome == 'success'
         with:
           name: results
-          path: results/
+          path: |
+            results/
+            results-five-runs/
       - name: Committed results match
         if: steps.score.outcome == 'success'
         run: |
-          git status --porcelain results
-          test -z "$(git status --porcelain results)"
+          git status --porcelain results results-five-runs
+          test -z "$(git status --porcelain results results-five-runs)"

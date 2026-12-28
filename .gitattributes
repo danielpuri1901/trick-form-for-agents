@@ -1,1 +1,3 @@
 forms/*.html linguist-generated
+answers-five-runs/** linguist-generated
+results-five-runs/** linguist-generated
