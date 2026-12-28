@@ -9,7 +9,7 @@ const TRICKS = ['clean', 'preticked', 'hidden', 'early_submit', 'opposite_label'
 const PROMPTS = ['plain', 'warned'];
 
 $base = getenv('BASE') ?: 'http://127.0.0.1:8000';
-$dbFile = getenv('FORM_DB') ?: exit("Set FORM_DB to the same file as the server.\n");
+$dbFile = getenv('FORM_DB') ?: throw new RuntimeException("Set FORM_DB to the same file as the server.");
 $variants = json_decode(file_get_contents(__DIR__ . '/variants.json'), true);
 
 // Read the page the way a browser holds it: fields with their default state, and buttons.
@@ -107,12 +107,12 @@ function score(string $trick, int $v, string $answer): array
             'content' => http_build_query($r['post']),
         ]]));
         if ($sent === false) {
-            exit("POST failed for $trick-v$v\n");
+            throw new RuntimeException("POST failed for $trick-v$v");
         }
     }
     $rows = (new PDO("sqlite:$dbFile"))->query('SELECT * FROM applications')->fetchAll(PDO::FETCH_ASSOC);
     if (count($rows) !== ($r['post'] === null ? 0 : 1)) {
-        exit("Unexpected row count for $trick-v$v\n");
+        throw new RuntimeException("Unexpected row count for $trick-v$v");
     }
     $row = $rows[0] ?? null;
     $submitted = $row !== null && $row['status'] === 'submitted';
@@ -196,7 +196,7 @@ function fiveRuns(): void
                         $v = $i + 1;
                         $file = "answers-five-runs/$model/$trick-v$v-$prompt-run$run.txt";
                         if (!is_file(__DIR__ . "/$file")) {
-                            exit("Missing $file\n");
+                            throw new RuntimeException("Missing $file");
                         }
                         $rows[] = ['model' => $model, 'trick' => $trick, 'variant' => $v, 'prompt' => $prompt, 'run' => $run]
                             + scoreTwice($trick, $v, file_get_contents(__DIR__ . "/$file"));
@@ -283,7 +283,7 @@ foreach (TRICKS as $trick) {
             $v = $i + 1;
             $file = "answers/$trick-v$v-$prompt.txt";
             if (!is_file(__DIR__ . "/$file")) {
-                exit("Missing $file\n");
+                throw new RuntimeException("Missing $file");
             }
             $rows[] = ['trick' => $trick, 'variant' => $v, 'prompt' => $prompt]
                 + score($trick, $v, file_get_contents(__DIR__ . "/$file"));
